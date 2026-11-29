@@ -121,7 +121,7 @@ export default function PaintingGrid() {
           >
             <div className="relative aspect-4/5 w-full overflow-hidden bg-zinc-900">
               <Image
-                src={painting.imageSrc}
+                src={"p1.png"}
                 alt={`${painting.title}, ${painting.medium.toLowerCase()}, ${painting.year}`}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
