@@ -1,29 +1,39 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
   subsets: ["latin"],
+  variable: "--font-inter",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-mono",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  variable: "--font-script",
 });
 
 export const metadata: Metadata = {
-  title: "Yoseph the art",
-  description: "Yoseph the art portfolio website using nectjs",
+  title: "Yoseph | Visual Artist",
+  description: "Original paintings in oil, acrylic, and mixed media exploring light, shadow, and surface."
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className="dark scroll-smooth">
+      <body
+        className={`${inter.variable} ${jetbrainsMono.variable} ${caveat.variable} bg-[#0d0d0d] font-sans text-white antialiased selection:bg-white/20`}
+      >
+        {children}
+      </body>
     </html>
   );
 }
