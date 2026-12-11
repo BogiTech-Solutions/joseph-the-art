@@ -3,8 +3,15 @@ import Footer from "@/components/footer";
 import PaintingGrid from "@/components/painting-grid";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import { getArtworks } from "./actions/artworks";
+import ArtworkGrid from "@/components/ArtworkGrid";
 
 export default function Home() {
+  async function PortfolioWorks() {
+  const artworks = await getArtworks();
+  return <ArtworkGrid artworks={artworks} />;
+}
   return (
     <div className="min-h-screen bg-[#0d0d0d] text-zinc-100">
       {/* Navigation Bar */}
@@ -154,7 +161,20 @@ export default function Home() {
             texture—from intimate studio studies to large-scale works on linen.
           </p>
 
-          <PaintingGrid />
+          <Suspense
+            fallback={
+              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 3 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="aspect-4/5 w-full animate-pulse rounded-lg border border-white/8 bg-[#141414]"
+                  />
+                ))}
+              </div>
+            }
+          >
+            <PortfolioWorks />
+          </Suspense>
         </section>
         <ContactForm />
       </main>
