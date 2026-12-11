@@ -1,3 +1,5 @@
+import ContactForm from "@/components/contact-form";
+import Footer from "@/components/footer";
 import PaintingGrid from "@/components/painting-grid";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,8 +22,8 @@ export default function Home() {
             Yoseph Art
           </span>
         </Link>
-
-        <nav className="flex items-center gap-6 text-xs font-medium text-zinc-400 md:gap-8">
+        <section className="absolute right-1 top-1 border-l border-white/8 pl-6 md:pl-8">
+        <nav className="hidden sm:flex items-center gap-6 text-xs font-medium text-zinc-400 md:gap-8">
           <Link href="#portfolio" className="transition-colors hover:text-white">
             Portfolio
           </Link>
@@ -41,6 +43,27 @@ export default function Home() {
             Contact me
           </Link>
         </nav>
+        <nav className="flex flex-col sm:hidden mt-4 gap-3 text-xs font-medium text-zinc-400 md:gap-8 align-baseline">
+          <Link href="#portfolio" className="transition-colors hover:text-white">
+            Portfolio
+          </Link>
+          <Link href="#about" className="transition-colors hover:text-white sm:inline">
+            About me
+          </Link>
+          <Link href="#blog" className="transition-colors hover:text-white sm:inline">
+            Blog
+          </Link>
+          <Link href="#faq" className="transition-colors hover:text-white sm:inline">
+            FAQ
+          </Link>
+          <Link
+            href="#contact"
+            className="rounded-md border border-white/15 bg-[#2a2a2a] px-4 py-2 text-xs font-medium text-white shadow-sm transition hover:border-white/25 hover:bg-[#363636]"
+          >
+            Contact me
+          </Link>
+        </nav>
+        </section>
       </header>
 
       {/* Hero Section */}
@@ -133,7 +156,9 @@ export default function Home() {
 
           <PaintingGrid />
         </section>
+        <ContactForm />
       </main>
+      <Footer />
     </div>
   );
 }
