@@ -57,12 +57,10 @@ export default function UploadArtworkForm({ onSuccess }: UploadArtworkFormProps)
       const uploadData = await uploadRes.json();
       const imageUrl: string = uploadData.secure_url;
 
-      const created: Artwork = await createArtwork({
+      const created = await createArtwork({
         title,
         description,
-        image_url: imageUrl,
-        id: 0,
-        created_at: ""
+        imageUrl
       });
 
       setSavedUrl(imageUrl);

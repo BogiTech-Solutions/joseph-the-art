@@ -19,7 +19,7 @@ export interface Artwork {
 }
 
 
-export async function createArtwork(input: Artwork): Promise<Artwork> {
+export async function createArtwork(input: CreateArtworkInput): Promise<Artwork> {
   const authed = await isAdminAuthenticated();
   if (!authed) {
     throw new Error("Unauthorized");
@@ -29,7 +29,7 @@ export async function createArtwork(input: Artwork): Promise<Artwork> {
     throw new Error("DATABASE_URL is not configured");
   }
 
-  if (!input.image_url.startsWith("https://res.cloudinary.com/")) {
+  if (!input.imageUrl.startsWith("https://res.cloudinary.com/")) {
     throw new Error("Invalid Cloudinary image URL");
   }
 
@@ -37,7 +37,7 @@ export async function createArtwork(input: Artwork): Promise<Artwork> {
 
   const [created] = await sql`
     INSERT INTO artworks (title, description, image_url)
-    VALUES (${input.title.trim()}, ${input.description.trim()}, ${input.image_url.trim()})
+    VALUES (${input.title.trim()}, ${input.description.trim()}, ${input.imageUrl.trim()})
     RETURNING id, title, description, image_url
   `;
 
